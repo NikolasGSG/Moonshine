@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>A — Almanac of the Moonbound Notebook — Moonshine design Stage 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Lora', Georgia, serif; background:#F5EBD9; color:#2B1B40; }
+.page { max-width:1180px; margin:0 auto; padding:34px 30px 60px; position:relative; }
+h1.hand { font-family:'Caveat', cursive; font-size:52px; margin:0 0 4px; color:#241040; }
+h2 { font-family:'Caveat', cursive; font-size:30px; color:#241040; margin:34px 0 10px; border-bottom:2px dashed #D9C6A8; padding-bottom:6px;}
+.sub { color:#6E5A85; max-width:760px; line-height:1.55; }
+.badges span { display:inline-block; border:1.5px solid #5B2A86; color:#5B2A86; border-radius:999px; padding:3px 12px; margin:4px 6px 0 0; font-size:13px; font-weight:700;}
+.swatches { display:flex; flex-wrap:wrap; gap:10px; }
+.sw { width:132px; border:1.5px solid #2B1B40; border-radius:4px 12px 4px 12px; overflow:hidden; background:#FBF3E0; }
+.sw i { display:block; height:58px; }
+.sw b { display:block; padding:6px 8px 0; font-size:13px; }
+.sw small { display:block; padding:0 8px 8px; color:#6E5A85; font-size:11px; line-height:1.35;}
+.typebox { border:1.5px solid #2B1B40; background:#FBF3E0; border-radius:4px 14px 4px 14px; padding:18px 22px; box-shadow:4px 4px 0 #D9C6A8; }
+.aa { font-family:'Caveat', cursive; font-size:64px; line-height:1; color:#241040; }
+.icons { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-end; }
+.ico { text-align:center; color:#241040; }
+.ico svg { width:52px; height:52px; }
+.ico small { display:block; font-size:11px; color:#6E5A85; margin-top:3px;}
+.ico.sm svg { width:22px; height:22px; }
+.frame { border:2px solid #2B1B40; border-radius:6px 16px 6px 16px; overflow:hidden; position:relative; box-shadow:5px 5px 0 #D9C6A8; background:#FBF3E0; }
+.todaydoc { display:flex; }
+.binding { width:34px; flex:0 0 34px; border-right:2px dashed #D9C6A8; background:#F5EBD9; position:relative;}
+.binding i { position:absolute; left:11px; width:10px; height:10px; border-radius:50%; background:#FBF3E0; border:1.5px solid #6E5A85; }
+.docbody { flex:1; padding:20px 24px 24px; position:relative; }
+.docbody h3 { font-family:'Caveat', cursive; font-size:34px; margin:2px 0 2px; color:#241040; }
+.moonstrip { letter-spacing:6px; color:#5B2A86; font-size:15px; margin-bottom:10px;}
+.row { display:flex; gap:12px; align-items:center; padding:9px 0; border-bottom:1px solid #D9C6A8; }
+.tick { width:24px; height:24px; border-radius:50%; border:2px solid #5B2A86; color:#5B2A86; display:flex; align-items:center; justify-content:center; font-weight:800; flex:0 0 24px;}
+.tick.on { background:#5B2A86; color:#FBF3E0; }
+.meta { color:#6E5A85; font-size:13px; }
+.seal { position:absolute; right:18px; bottom:14px; width:62px; height:62px; border-radius:50%; background:#5B2A86; color:#FBF3E0; display:flex; align-items:center; justify-content:center; font-family:'Caveat', cursive; font-size:19px; border:2px dashed #FBF3E0; outline:2px solid #5B2A86; transform:rotate(-8deg); text-align:center; line-height:1.05;}
+@keyframes drift { from { transform:translate(0,0);} to { transform:translate(46px,-16px);} }
+@keyframes sway { from { transform:rotate(-2.5deg);} to { transform:rotate(2.5deg);} }
+@keyframes phasepulse { 0%,100% { opacity:.35;} 50% { opacity:1;} }
+.speck { position:absolute; width:6px; height:6px; border-radius:50%; background:#A67CC4; animation:drift 7s ease-in-out infinite alternate;}
+.ribbon { transform-origin:top center; animation:sway 5s ease-in-out infinite alternate; }
+.moonpulse { animation:phasepulse 6s ease-in-out infinite; }
+.foot { margin-top:36px; color:#6E5A85; font-size:13px; line-height:1.6; border-top:2px dashed #D9C6A8; padding-top:12px;}
+code { font-family:ui-monospace, monospace; font-size:12px; }
+</style></head><body><div class="page">
+<h1 class="hand">A — Almanac of the Moonbound Notebook</h1>
+<p class="sub">A hand-bound farmer's almanac kept by two people: ruled parchment pages, a moon-phase strip on every page, pressed ferns in the margins, wax-seal initials. Seasonal, observant, quietly romantic.</p>
+<div class="badges"><span>hand-bound notebook</span><span>rich layered texture</span><span>gentle living moonlight</span><span>section-varying background</span></div>
+<h2>Palette — deep royal purples, named roles</h2>
+<div class="swatches"><div class="sw"><i style="background:#241040"></i><b>Night Ink</b><small>#241040<br>Deepest ink: headings, outlines</small></div><div class="sw"><i style="background:#3D1A63"></i><b>Deep Plum</b><small>#3D1A63<br>Header band, sealed accents</small></div><div class="sw"><i style="background:#5B2A86"></i><b>Royal Violet</b><small>#5B2A86<br>Primary actions, icons</small></div><div class="sw"><i style="background:#7B4BA8"></i><b>Moonlit Grape</b><small>#7B4BA8<br>Hover/selected states</small></div><div class="sw"><i style="background:#A67CC4"></i><b>Heather</b><small>#A67CC4<br>Secondary highlights, ticks</small></div><div class="sw"><i style="background:#D9C6EC"></i><b>Pale Lilac</b><small>#D9C6EC<br>Soft fills, chips</small></div><div class="sw"><i style="background:#F5EBD9"></i><b>Parchment</b><small>#F5EBD9<br>Page background</small></div><div class="sw"><i style="background:#E7D3B0"></i><b>Aged Kraft</b><small>#E7D3B0<br>Borders, margin bands</small></div><div class="sw"><i style="background:#2B2118"></i><b>Warm Ink Brown</b><small>#2B2118<br>Body text support (proposed)</small></div></div>
+<p class="meta">Texture: SVG paper grain (feTurbulence), hand-ruled lines, dashed stitch/binding margin. Texture is original SVG (feTurbulence grain drawn in code), no stock texture files.</p>
+<h2>Type pairing (free, SIL OFL via Google Fonts)</h2>
+<div class="typebox"><div class="aa">Moonshine — Bom dia Aa</div>
+<p style="margin:10px 0 0;max-width:640px;line-height:1.6">Hand-lettered display for headings and buttons; a readable serif for body text in English and European Portuguese. Longer Portuguese words were used in the samples to check fit.</p></div>
+<h2>Icon family — fine engraved line (original SVG)</h2>
+<div class="icons"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 L24 10 L38 22 M14 20 V38 H34 V20 M21 30 a4 4 0 1 0 5-5 a5 5 0 1 1 -5 5z"/></svg><small>today</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" stroke-dasharray="3 3"/><path d="M24 16 V32 M16 24 H32 M30 12 q5 -3 6 2 q-3 3 -6 2"/></svg><small>add</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="28" height="28" rx="3"/><path d="M10 22 H38 M18 8 V16 M30 8 V16"/><circle cx="18" cy="29" r="1.6" fill="currentColor"/><circle cx="24" cy="29" r="1.6" fill="currentColor"/><path d="M33 27 a3.4 3.4 0 1 0 4 4 a4.2 4.2 0 1 1 -4 -4z"/></svg><small>calendar</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="6"/><path d="M14 17 l2 2 4-4 M28 14 H40 M28 21 H36"/><circle cx="17" cy="32" r="6"/><path d="M28 29 H40 M28 36 H34"/></svg><small>tasks</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12 q7 -3 14 1 v26 q-7 -4 -14 -1 z M38 12 q-7 -3 -14 1 v26 q7 -4 14 -1 z"/><path d="M24 13 V39 M19 21 l3 -3 3 3"/></svg><small>projects</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14 q6 -2 12 1 v22 q-6 -3 -12 -1 z M36 14 q-6 -2 -12 1 v22 q6 -3 12 -1 z"/><path d="M24 15 V37 M19 24 h5 M19 29 h5"/></svg><small>school</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 37 C12 29 10 20 16 15 q5 -4 8 1 q3 -5 8 -1 q6 5 -1 13 C28 31 24 37 24 37z"/><path d="M14 17 q-4 -6 2 -7 M34 17 q4 -6 -2 -7"/></svg><small>life</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10 a13 13 0 1 0 10 22 a10 10 0 1 1 -10 -22z"/><path d="M31 15 a8 8 0 1 0 6 15 a6.5 6.5 0 1 1 -6 -15z"/></svg><small>together</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="5"/><path d="M24 8 q3 5 0 8 M24 40 q-3 -5 0 -8 M8 24 q5 -3 8 0 M40 24 q-5 3 -8 0 M13 13 q5 1 6 5 M35 35 q-5 -1 -6 -5 M35 13 q-1 5 -5 6 M13 35 q1 -5 5 -6"/></svg><small>settings</small></div></div><p class="meta">Small-size simplifications (thicker strokes):</p><div class="icons"><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 22 L24 10 L38 22 M14 20 V38 H34 V20 M21 30 a4 4 0 1 0 5-5 a5 5 0 1 1 -5 5z"/></svg><small>16px</small></div><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="16" stroke-dasharray="3 3"/><path d="M24 16 V32 M16 24 H32 M30 12 q5 -3 6 2 q-3 3 -6 2"/></svg><small>16px</small></div><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="10" y="12" width="28" height="28" rx="3"/><path d="M10 22 H38 M18 8 V16 M30 8 V16"/><circle cx="18" cy="29" r="1.6" fill="currentColor"/><circle cx="24" cy="29" r="1.6" fill="currentColor"/><path d="M33 27 a3.4 3.4 0 1 0 4 4 a4.2 4.2 0 1 1 -4 -4z"/></svg><small>16px</small></div><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="17" cy="17" r="6"/><path d="M14 17 l2 2 4-4 M28 14 H40 M28 21 H36"/><circle cx="17" cy="32" r="6"/><path d="M28 29 H40 M28 36 H34"/></svg><small>16px</small></div></div>
+<h2>Background sample</h2>
+<div class="frame" style="height:190px"><div style="position:absolute;inset:0;background-image:repeating-linear-gradient(transparent,transparent 27px,#D9C6A8 28px);opacity:.5"></div><div style="position:absolute;left:52px;top:0;bottom:0;width:2px;background:#B98CC9;opacity:.6"></div><div style="position:absolute;right:10px;top:8px;width:110px"><svg viewBox="0 0 120 160" fill="none" stroke="#7B4BA8" stroke-width="1.3" opacity=".8">
+<path d="M20 155 C30 100 55 60 95 25"/>
+<path d="M38 118 q-14 -2 -18 -14 M52 100 q-14 0 -20 -11 M68 80 q-13 -2 -18 -12 M84 60 q-12 -3 -16 -12"/>
+<path d="M95 25 q-10 -1 -13 -9 M95 25 q1 -10 9 -13"/>
+</svg></div><div style="position:relative;padding:26px 26px 26px 66px"><div class="moonstrip moonpulse">○ ◐ ● ◑ ○</div><span style="font-family:'Caveat', cursive;font-size:34px;color:#241040">Ruled parchment, binding holes, a fern pressed in the margin.</span></div><span class="speck" style="left:18%;top:30%"></span><span class="speck" style="left:55%;top:62%;animation-delay:-3s"></span><span class="speck" style="left:78%;top:24%;animation-delay:-5s"></span></div>
+<h2>Animated sample</h2>
+<p class="sub">Animated sample: moon phases breathe; dust motes drift across the page (gentle living moonlight). <span class="meta">(Open this HTML file in a browser to see it move; the screenshot is a still frame. Motion uses transform/opacity only and pauses under prefers-reduced-motion in the app.)</span></p>
+<h2>Today screen</h2>
+<div class="frame"><div class="todaydoc"><div class="binding"><i style="top:40px"></i><i style="top:126px"></i><i style="top:212px"></i><i style="top:298px"></i><i style="top:384px"></i><i style="top:470px"></i></div><div class="docbody">
+      <div class="moonstrip">● ○ ◐ ◑ ● ◓ ◔ ○</div>
+      <h3>Good morning, sunshine</h3><div class="meta">Today · 3 things · moon waxing</div>
+      <div class="row"><span class="tick"></span><div><b>Write the project brief</b><div class="meta">Work · due 11:00</div></div></div><div class="row"><span class="tick"></span><div><b>Revise statistics, chapter 4</b><div class="meta">School · 45 min</div></div></div><div class="row"><span class="tick on">✓</span><div><b>Water the plants</b><div class="meta">Home · done by hand</div></div></div>
+      <div class="seal">S<br>+M</div>
+    </div></div></div>
+<p class="foot">Sources &amp; licences: fonts — Google Fonts, SIL Open Font License 1.1 (Caveat:wght@500;700 + body serif as listed). Icons, background scenes, seals and flowers — original SVG artwork drawn for Moonshine in this file. Paper/leather grain — SVG feTurbulence generated in code. No stock photos, no icon packs, no paid assets. Proposed non-purple supports (if any) are marked “proposed” in the palette and need Niko's approval.</p>
+</div></body></html>

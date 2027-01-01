@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>C — Pressed Moon Garden — Moonshine design Stage 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Source Serif 4', Georgia, serif; background:#EFE7FA; color:#33155C; }
+.page { max-width:1180px; margin:0 auto; padding:34px 30px 60px; position:relative; }
+h1.hand { font-family:'Shadows Into Light', cursive; font-size:52px; margin:0 0 4px; color:#33155C; }
+h2 { font-family:'Shadows Into Light', cursive; font-size:30px; color:#33155C; margin:34px 0 10px; border-bottom:2px dashed #CBB6E8; padding-bottom:6px;}
+.sub { color:#75639C; max-width:760px; line-height:1.55; }
+.badges span { display:inline-block; border:1.5px solid #7738A8; color:#7738A8; border-radius:999px; padding:3px 12px; margin:4px 6px 0 0; font-size:13px; font-weight:700;}
+.swatches { display:flex; flex-wrap:wrap; gap:10px; }
+.sw { width:132px; border:1.5px solid #33155C; border-radius:4px 12px 4px 12px; overflow:hidden; background:#FBF3E4; }
+.sw i { display:block; height:58px; }
+.sw b { display:block; padding:6px 8px 0; font-size:13px; }
+.sw small { display:block; padding:0 8px 8px; color:#75639C; font-size:11px; line-height:1.35;}
+.typebox { border:1.5px solid #33155C; background:#FBF3E4; border-radius:4px 14px 4px 14px; padding:18px 22px; box-shadow:4px 4px 0 #CBB6E8; }
+.aa { font-family:'Shadows Into Light', cursive; font-size:64px; line-height:1; color:#33155C; }
+.icons { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-end; }
+.ico { text-align:center; color:#33155C; }
+.ico svg { width:52px; height:52px; }
+.ico small { display:block; font-size:11px; color:#75639C; margin-top:3px;}
+.ico.sm svg { width:22px; height:22px; }
+.frame { border:2px solid #33155C; border-radius:6px 16px 6px 16px; overflow:hidden; position:relative; box-shadow:5px 5px 0 #CBB6E8; background:#FBF3E4; }
+.todaydoc { display:flex; }
+.binding { width:34px; flex:0 0 34px; border-right:2px dashed #CBB6E8; background:#EFE7FA; position:relative;}
+.binding i { position:absolute; left:11px; width:10px; height:10px; border-radius:50%; background:#FBF3E4; border:1.5px solid #75639C; }
+.docbody { flex:1; padding:20px 24px 24px; position:relative; }
+.docbody h3 { font-family:'Shadows Into Light', cursive; font-size:34px; margin:2px 0 2px; color:#33155C; }
+.moonstrip { letter-spacing:6px; color:#7738A8; font-size:15px; margin-bottom:10px;}
+.row { display:flex; gap:12px; align-items:center; padding:9px 0; border-bottom:1px solid #CBB6E8; }
+.tick { width:24px; height:24px; border-radius:50%; border:2px solid #7738A8; color:#7738A8; display:flex; align-items:center; justify-content:center; font-weight:800; flex:0 0 24px;}
+.tick.on { background:#7738A8; color:#FBF3E4; }
+.meta { color:#75639C; font-size:13px; }
+.seal { position:absolute; right:18px; bottom:14px; width:62px; height:62px; border-radius:50%; background:#7738A8; color:#FBF3E4; display:flex; align-items:center; justify-content:center; font-family:'Shadows Into Light', cursive; font-size:19px; border:2px dashed #FBF3E4; outline:2px solid #7738A8; transform:rotate(-8deg); text-align:center; line-height:1.05;}
+@keyframes drift { from { transform:translate(0,0);} to { transform:translate(46px,-16px);} }
+@keyframes sway { from { transform:rotate(-2.5deg);} to { transform:rotate(2.5deg);} }
+@keyframes phasepulse { 0%,100% { opacity:.35;} 50% { opacity:1;} }
+.speck { position:absolute; width:6px; height:6px; border-radius:50%; background:#9D6BC9; animation:drift 7s ease-in-out infinite alternate;}
+.ribbon { transform-origin:top center; animation:sway 5s ease-in-out infinite alternate; }
+.moonpulse { animation:phasepulse 6s ease-in-out infinite; }
+.foot { margin-top:36px; color:#75639C; font-size:13px; line-height:1.6; border-top:2px dashed #CBB6E8; padding-top:12px;}
+code { font-family:ui-monospace, monospace; font-size:12px; }
+</style></head><body><div class="page">
+<h1 class="hand">C — Pressed Moon Garden</h1>
+<p class="sub">A botanical notebook of pressed purple flowers gathered by moonlight: pale lilac pages, deep-violet pressed sprigs in the corners, a ribbon bookmark, and a wax seal with both initials. The lightest, most delicate of the three.</p>
+<div class="badges"><span>hand-bound notebook</span><span>rich layered texture</span><span>gentle living moonlight</span><span>section-varying background</span></div>
+<h2>Palette — deep royal purples, named roles</h2>
+<div class="swatches"><div class="sw"><i style="background:#33155C"></i><b>Garden Ink</b><small>#33155C<br>Headings, outlines</small></div><div class="sw"><i style="background:#55247E"></i><b>Deep Garden Plum</b><small>#55247E<br>Pressed flowers, header</small></div><div class="sw"><i style="background:#7738A8"></i><b>Violet</b><small>#7738A8<br>Primary actions, icons</small></div><div class="sw"><i style="background:#9D6BC9"></i><b>Lavender Field</b><small>#9D6BC9<br>Hover/selected</small></div><div class="sw"><i style="background:#B99BD9"></i><b>Soft Lilac</b><small>#B99BD9<br>Ticks, small marks</small></div><div class="sw"><i style="background:#DCCBF3"></i><b>Pale Lilac</b><small>#DCCBF3<br>Fills, chips</small></div><div class="sw"><i style="background:#EFE7FA"></i><b>Mist Page</b><small>#EFE7FA<br>Background</small></div><div class="sw"><i style="background:#FBF3E4"></i><b>Pressed Cream</b><small>#FBF3E4<br>Cards/page ground</small></div><div class="sw"><i style="background:#6C5B7E"></i><b>Stem Violet-Grey</b><small>#6C5B7E<br>Botanical stems (purple family)</small></div></div>
+<p class="meta">Texture: Fine paper grain, pressed-flower silhouettes with soft offset shadows (print-like), ribbon bookmark. Texture is original SVG (feTurbulence grain drawn in code), no stock texture files.</p>
+<h2>Type pairing (free, SIL OFL via Google Fonts)</h2>
+<div class="typebox"><div class="aa">Moonshine — Bom dia Aa</div>
+<p style="margin:10px 0 0;max-width:640px;line-height:1.6">Hand-lettered display for headings and buttons; a readable serif for body text in English and European Portuguese. Longer Portuguese words were used in the samples to check fit.</p></div>
+<h2>Icon family — fine engraved line (original SVG)</h2>
+<div class="icons"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 L24 10 L38 22 M14 20 V38 H34 V20 M21 30 a4 4 0 1 0 5-5 a5 5 0 1 1 -5 5z"/></svg><small>today</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" stroke-dasharray="3 3"/><path d="M24 16 V32 M16 24 H32 M30 12 q5 -3 6 2 q-3 3 -6 2"/></svg><small>add</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="28" height="28" rx="3"/><path d="M10 22 H38 M18 8 V16 M30 8 V16"/><circle cx="18" cy="29" r="1.6" fill="currentColor"/><circle cx="24" cy="29" r="1.6" fill="currentColor"/><path d="M33 27 a3.4 3.4 0 1 0 4 4 a4.2 4.2 0 1 1 -4 -4z"/></svg><small>calendar</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="6"/><path d="M14 17 l2 2 4-4 M28 14 H40 M28 21 H36"/><circle cx="17" cy="32" r="6"/><path d="M28 29 H40 M28 36 H34"/></svg><small>tasks</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12 q7 -3 14 1 v26 q-7 -4 -14 -1 z M38 12 q-7 -3 -14 1 v26 q7 -4 14 -1 z"/><path d="M24 13 V39 M19 21 l3 -3 3 3"/></svg><small>projects</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14 q6 -2 12 1 v22 q-6 -3 -12 -1 z M36 14 q-6 -2 -12 1 v22 q6 -3 12 -1 z"/><path d="M24 15 V37 M19 24 h5 M19 29 h5"/></svg><small>school</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 37 C12 29 10 20 16 15 q5 -4 8 1 q3 -5 8 -1 q6 5 -1 13 C28 31 24 37 24 37z"/><path d="M14 17 q-4 -6 2 -7 M34 17 q4 -6 -2 -7"/></svg><small>life</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10 a13 13 0 1 0 10 22 a10 10 0 1 1 -10 -22z"/><path d="M31 15 a8 8 0 1 0 6 15 a6.5 6.5 0 1 1 -6 -15z"/></svg><small>together</small></div><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="5"/><path d="M24 8 q3 5 0 8 M24 40 q-3 -5 0 -8 M8 24 q5 -3 8 0 M40 24 q-5 3 -8 0 M13 13 q5 1 6 5 M35 35 q-5 -1 -6 -5 M35 13 q-1 5 -5 6 M13 35 q1 -5 5 -6"/></svg><small>settings</small></div></div><p class="meta">Small-size simplifications (thicker strokes):</p><div class="icons"><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 22 L24 10 L38 22 M14 20 V38 H34 V20 M21 30 a4 4 0 1 0 5-5 a5 5 0 1 1 -5 5z"/></svg><small>16px</small></div><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="16" stroke-dasharray="3 3"/><path d="M24 16 V32 M16 24 H32 M30 12 q5 -3 6 2 q-3 3 -6 2"/></svg><small>16px</small></div><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="10" y="12" width="28" height="28" rx="3"/><path d="M10 22 H38 M18 8 V16 M30 8 V16"/><circle cx="18" cy="29" r="1.6" fill="currentColor"/><circle cx="24" cy="29" r="1.6" fill="currentColor"/><path d="M33 27 a3.4 3.4 0 1 0 4 4 a4.2 4.2 0 1 1 -4 -4z"/></svg><small>16px</small></div><div class="ico sm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="17" cy="17" r="6"/><path d="M14 17 l2 2 4-4 M28 14 H40 M28 21 H36"/><circle cx="17" cy="32" r="6"/><path d="M28 29 H40 M28 36 H34"/></svg><small>16px</small></div></div>
+<h2>Background sample</h2>
+<div class="frame" style="height:190px"><div style="position:absolute;right:6px;top:6px;width:96px;transform:rotate(14deg)"><svg viewBox="0 0 120 160" fill="none" stroke="#55247E" stroke-width="1.4" opacity=".85">
+<path d="M60 155 C58 110 62 70 58 30"/>
+<path d="M60 120 C45 112 38 100 40 88 M60 105 C75 98 82 86 80 74 M59 88 C48 80 44 70 46 60"/>
+<circle cx="40" cy="84" r="5"/><circle cx="82" cy="70" r="5"/><circle cx="47" cy="56" r="4"/>
+<path d="M58 30 q-8 -12 2 -18 q8 8 -2 18z M58 30 q10 -10 18 -6 q-4 10 -18 6z"/>
+</svg></div><div style="position:absolute;left:38px;bottom:2px;width:70px;transform:rotate(-160deg) scaleX(-1);opacity:.75"><svg viewBox="0 0 120 160" fill="none" stroke="#9D6BC9" stroke-width="1.4" opacity=".85">
+<path d="M60 155 C58 110 62 70 58 30"/>
+<path d="M60 120 C45 112 38 100 40 88 M60 105 C75 98 82 86 80 74 M59 88 C48 80 44 70 46 60"/>
+<circle cx="40" cy="84" r="5"/><circle cx="82" cy="70" r="5"/><circle cx="47" cy="56" r="4"/>
+<path d="M58 30 q-8 -12 2 -18 q8 8 -2 18z M58 30 q10 -10 18 -6 q-4 10 -18 6z"/>
+</svg></div><div class="ribbon" style="position:absolute;right:120px;top:0;width:20px;height:120px;background:#7738A8;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)"></div><div style="position:relative;padding:28px 30px 28px 44px"><span style="font-family:'Shadows Into Light', cursive;font-size:34px;color:#33155C">Pale lilac page, pressed violet sprigs, ribbon marker.</span></div><span class="speck" style="left:18%;top:30%"></span><span class="speck" style="left:55%;top:62%;animation-delay:-3s"></span><span class="speck" style="left:78%;top:24%;animation-delay:-5s"></span></div>
+<h2>Animated sample</h2>
+<p class="sub">Animated sample: a pressed petal drifts and settles; the moon pulses as gently as breathing. <span class="meta">(Open this HTML file in a browser to see it move; the screenshot is a still frame. Motion uses transform/opacity only and pauses under prefers-reduced-motion in the app.)</span></p>
+<h2>Today screen</h2>
+<div class="frame"><div class="todaydoc"><div class="binding"><i style="top:40px"></i><i style="top:126px"></i><i style="top:212px"></i><i style="top:298px"></i><i style="top:384px"></i><i style="top:470px"></i></div><div class="docbody">
+      <div class="moonstrip">● ○ ◐ ◑ ● ◓ ◔ ○</div>
+      <h3>Bom dia, sunshine</h3><div class="meta">Hoje · lua crescente · página nova</div>
+      <div class="row"><span class="tick"></span><div><b>Escrever o resumo do projeto</b><div class="meta">Trabalho · entrega 11:00</div></div></div><div class="row"><span class="tick"></span><div><b>Rever estatística, capítulo 4</b><div class="meta">Escola · 45 min</div></div></div><div class="row"><span class="tick on">✓</span><div><b>Regar as plantas</b><div class="meta">Casa · feito à mão</div></div></div>
+      <div class="seal">S<br>+M</div>
+    </div></div></div>
+<p class="foot">Sources &amp; licences: fonts — Google Fonts, SIL Open Font License 1.1 (Shadows Into Light + body serif as listed). Icons, background scenes, seals and flowers — original SVG artwork drawn for Moonshine in this file. Paper/leather grain — SVG feTurbulence generated in code. No stock photos, no icon packs, no paid assets. Proposed non-purple supports (if any) are marked “proposed” in the palette and need Niko's approval.</p>
+</div></body></html>

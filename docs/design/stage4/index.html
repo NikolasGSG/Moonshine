@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Moonshine — design prototypes (Stage 4)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../stage3/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- fake macOS menu bar: menu-bar item prototype -->
+<div class="menubar">
+  <span>🍎</span><b>Moonshine</b><span data-i18n="nav.file">File</span><span data-i18n="nav.edit">Edit</span><span data-i18n="nav.view">View</span>
+  <span style="flex:1"></span>
+  <span id="menubarClock">Sun 27 Dec · 09:41</span>
+  <button class="moonbtn" id="menubarBtn" aria-label="Moonshine menu bar item"><img class="iconimg" src="../stage3/icons/together.svg" alt=""></button>
+  <div class="menupop" id="menupop">
+    <button data-action="goto" data-target="today" data-i18n="nav.today">Today</button>
+    <button data-action="goto" data-target="add" data-i18n="add.quick">Quick add…</button>
+    <button data-action="goto" data-target="calendar" data-i18n="nav.calendar">Calendar</button>
+    <button data-action="mini" data-i18n="mini.toggle">Toggle mini window</button>
+    <button data-action="close" data-i18n="common.quit">Quit Moonshine</button>
+  </div>
+</div>
+
+<img class="sprig tl" src="../stage3/background/pressed-sprig.svg" alt="">
+<img class="sprig br" src="../stage3/background/pressed-sprig.svg" alt="">
+
+<div class="shell" id="desktopShell">
+  <aside class="sidebar">
+    <div class="brand">Moonshine<small data-i18n="app.tagline">Projects, calendar, tasks, school and life — together.</small></div>
+    <img class="moonstrip moonpulse" src="../stage3/background/moon-strip.svg" alt="">
+    <nav id="sideNav"></nav>
+    <div class="sidebox"><b>sunshine</b> · <b>moonshine</b><br><span data-i18n="sidebox.note">Two people, one notebook.</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="iconbtn" id="searchBtn"><img class="iconimg" src="../stage3/icons/type-note_sm.svg" alt=""> <span data-i18n="search.button">Search</span></button>
+      <button class="iconbtn" id="inboxBtn"><img class="iconimg" src="../stage3/icons/state-recurring_sm.svg" alt=""> <span data-i18n="inbox.title">Reminder inbox</span> <span class="badge" id="inboxBadge">3</span></button>
+      <span class="spacer"></span>
+      <span class="seg" id="langSeg"><button data-lang="en" class="active">EN</button><button data-lang="pt">PT</button></span>
+      <span class="seg" id="themeSeg"><button data-theme-val="light" class="active" data-i18n="theme.light">Light</button><button data-theme-val="dark" data-i18n="theme.dark">Dark</button><button data-theme-val="custom" data-i18n="theme.custom">Custom</button></span>
+      <span class="seg" id="deviceSeg"><button data-device="desktop" class="active" data-i18n="preview.desktop">Desktop</button><button data-device="phone" data-i18n="preview.phone">Phone</button></span>
+    </div>
+
+    <!-- TODAY -->
+    <section class="screen active" data-screen="today">
+      <h1 data-i18n="today.greeting">Good morning, sunshine</h1>
+      <p class="sub" data-i18n="today.sub">Your page for today — cards can be hidden, widened or reset.</p>
+      <div style="margin-bottom:12px"><button class="btn ghost small" id="dashEditBtn" data-i18n="common.editLayout">Edit layout</button></div>
+      <div class="grid2" id="todayCards">
+        <div class="card dashcard" data-card="next"><img class="motif" src="../stage3/background/motif-today.svg" alt="">
+          <h3 data-i18n="today.next">What's next</h3><div id="todayNext"></div>
+          <div class="dashtools" hidden><button class="btn ghost small hidecard" data-i18n="dash.hide">Hide card</button> <button class="btn ghost small widecard" data-i18n="dash.wide">Wide</button></div>
+        </div>
+        <div class="card dashcard" data-card="now"><h3 data-i18n="today.now">What can I do now?</h3><div id="todayNow"></div>
+          <div class="dashtools" hidden><button class="btn ghost small hidecard" data-i18n="dash.hide">Hide card</button> <button class="btn ghost small widecard" data-i18n="dash.wide">Wide</button></div>
+        </div>
+        <div class="card dashcard" data-card="routines"><h3 data-i18n="today.routines">Routines</h3><div id="todayRoutines"></div>
+          <div class="dashtools" hidden><button class="btn ghost small hidecard" data-i18n="dash.hide">Hide card</button> <button class="btn ghost small widecard" data-i18n="dash.wide">Wide</button></div>
+        </div>
+      </div>
+      <div id="hiddenCards" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ADD -->
+    <section class="screen" data-screen="add">
+      <h1 data-i18n="add.title">Add something new</h1>
+      <p class="sub" data-i18n="add.sub">One complete form for any event, task or deadline. Basics first; advanced folded away.</p>
+      <div class="card">
+        <div class="field"><label data-i18n="add.type">Type</label>
+          <div class="typechips" id="typeChips"></div></div>
+        <div class="formgrid">
+          <div class="field"><label data-i18n="field.title">Title</label><input class="input" id="addTitle" data-i18n-ph="field.titlePh" placeholder="Write the title…"></div>
+          <div class="field"><label data-i18n="field.when">When</label><input class="input" type="datetime-local" value="2026-12-28T09:00"></div>
+          <div class="field"><label data-i18n="field.due">Due</label><input class="input" type="datetime-local" value="2026-12-29T18:00"></div>
+          <div class="field"><label data-i18n="field.estimate">Estimate (minutes)</label><input class="input" type="number" placeholder="45"></div>
+        </div>
+        <button class="btn ghost small" id="advToggle" aria-expanded="false" data-i18n="add.advanced">Advanced options ▸</button>
+        <div class="advanced" id="advPanel" hidden>
+          <div class="formgrid">
+            <div class="field"><label data-i18n="field.space">Space</label><select class="select"><option>Work</option><option>School</option><option>Personal</option></select></div>
+            <div class="field"><label data-i18n="field.folder">Folder</label><select class="select"><option>Projects</option><option>University</option><option>Home</option></select></div>
+            <div class="field"><label data-i18n="field.priority">Priority</label><select class="select"><option>High</option><option>Medium</option><option>Low</option></select></div>
+            <div class="field"><label data-i18n="field.tags">Tags</label><input class="input" placeholder="urgent, uni"></div>
+            <div class="field"><label data-i18n="field.stage">Stage</label><select class="select"><option>To do</option><option>Doing</option><option>Done</option></select></div>
+            <div class="field"><label data-i18n="field.repeat">Repeat</label><select class="select"><option data-i18n="rec.none">No repetition</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Yearly</option></select></div>
+          </div>
+          <div class="field"><label data-i18n="privacy.label">Who sees this?</label>
+            <span class="seg" id="privacySeg"><button class="active" data-i18n="common.free">Full</button><button data-i18n="common.busy">Busy</button><button data-i18n="common.private">Private</button></span></div>
+          <div class="field"><label data-i18n="field.assignedTo">Assigned to</label>
+            <span class="seg" id="assignSeg"><button class="active">sunshine</button><button>moonshine</button><button data-i18n="field.both">Both</button></span></div>
+          <div class="field"><label data-i18n="field.notes">Notes</label><textarea class="textarea" rows="3"></textarea></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn" id="addSaveBtn" data-i18n="add.save">Add it</button><span id="addStamp"></span></div>
+        <div id="addedList" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="screen" data-screen="calendar">
+      <h1 data-i18n="nav.calendar">Calendar</h1>
+      <p class="sub" data-i18n="calendar.hint">Drag a task from the tray onto a day to time-block it. Overlapping ink gets a hatched warning.</p>
+      <div class="topbar">
+        <span class="seg" id="calViewSeg"><button data-calview="week" class="active" data-i18n="calendar.week">Week</button><button data-calview="month" data-i18n="calendar.month">Month</button><button data-calview="agenda" data-i18n="calendar.agenda">Agenda</button></span>
+        <span class="meta" data-i18n="calendar.weekOf">Week of 21 December</span>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px"><h3 data-i18n="calendar.tray">Task tray — drag me</h3><div class="dragpool" id="dragPool"></div></div>
+        <div class="card"><div class="calgrid" id="calHead"></div><div class="calgrid" id="calGrid"></div></div>
+      </div>
+      <div id="calAgenda" class="card" style="margin-top:14px" hidden></div>
+      <p class="meta" id="calMsg"></p>
+    </section>
+
+    <!-- TASKS -->
+    <section class="screen" data-screen="tasks">
+      <h1 data-i18n="nav.tasks">Tasks</h1>
+      <div class="topbar">
+        <span class="seg" id="taskViewSeg"><button data-taskview="list" class="active" data-i18n="tasks.list">List</button><button data-taskview="kanban" data-i18n="tasks.kanban">Kanban</button><button data-taskview="timeline" data-i18n="tasks.timeline">Timeline</button></span>
+      </div>
+      <div id="taskListView" class="card"></div>
+      <div id="taskKanbanView" class="kanban" hidden></div>
+      <div id="taskTimelineView" class="card" hidden></div>
+      <div class="card" style="margin-top:14px"><h3 data-i18n="tasks.deps">Dependencies</h3>
+        <div class="row"><div class="grow">“Send final files” <span class="meta">waits for</span> “Client approves draft”</div><span class="chip deep" data-i18n="tasks.blocked">blocked</span></div>
+        <div class="row"><div class="grow">“Book flights” <span class="meta">waits for</span> “Confirm dates”</div><span class="chip" data-i18n="common.ready">ready</span></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="screen" data-screen="projects">
+      <h1 data-i18n="nav.projects">Projects</h1>
+      <div class="grid2" id="projectCards"></div>
+    </section>
+
+    <!-- SCHOOL -->
+    <section class="screen" data-screen="school">
+      <h1 data-i18n="nav.school">School</h1>
+      <div class="grid">
+        <div class="card"><h3 data-i18n="school.exams">Exams & countdowns</h3><div id="examList"></div></div>
+        <div class="card"><h3 data-i18n="school.grades">Grades (0–20)</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:15px">
+            <tr><td style="padding:7px 4px;border-bottom:1px solid var(--line)">Statistics · 40%</td><td style="border-bottom:1px solid var(--line)"><b>14</b></td></tr>
+            <tr><td style="padding:7px 4px;border-bottom:1px solid var(--line)">Databases · 60%</td><td style="border-bottom:1px solid var(--line)">—</td></tr>
+            <tr><td style="padding:7px 4px">Networks · 100%</td><td><b>17</b></td></tr>
+          </table>
+          <p class="meta" data-i18n="school.avg">Weighted average 15.8 · pass mark 10</p></div>
+        <div class="card"><h3 data-i18n="school.study">Study plan</h3><div id="studyList"></div></div>
+      </div>
+    </section>
+
+    <!-- LIFE -->
+    <section class="screen" data-screen="life">
+      <h1 data-i18n="nav.life">Life</h1>
+      <div class="grid">
+        <div class="card"><h3 data-i18n="life.habits">Habits</h3><div id="habitList"></div></div>
+        <div class="card"><h3 data-i18n="life.bills">Bills & subscriptions</h3>
+          <div class="row"><div class="grow">Electricity</div><span>€48.20</span><span class="chip deep">2d</span></div>
+          <div class="row"><div class="grow">Internet</div><span>€29.99</span><span class="chip">12d</span></div>
+          <div class="row"><div class="grow"><span data-i18n="life.mum">Mum's birthday</span></div><span class="chip">18d</span></div>
+        </div>
+        <div class="card"><h3 data-i18n="life.goals">Goals</h3>
+          <div class="row"><div class="grow">Read 12 books</div><span class="chip">8/12</span></div>
+          <div class="bar" style="margin-top:8px"><div style="width:66%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOGETHER -->
+    <section class="screen" data-screen="together">
+      <h1 data-i18n="nav.together">Together</h1>
+      <div class="grid2">
+        <div class="card"><img class="motif" src="../stage3/background/motif-together.svg" alt="">
+          <h3 data-i18n="together.freetime">When are we both free?</h3>
+          <button class="btn small" id="overlapBtn" data-i18n="together.find">Find our overlap</button>
+          <div id="overlapBox" style="margin-top:12px;position:relative;height:74px">
+            <img id="moonA" src="../stage3/icons/together.svg" class="iconimg" style="width:44px;position:absolute;left:6px;top:8px;transition:transform .7s cubic-bezier(.22,1,.36,1)" alt="">
+            <img id="moonB" src="../stage3/icons/together.svg" class="iconimg" style="width:44px;position:absolute;left:150px;top:8px;transition:transform .7s cubic-bezier(.22,1,.36,1)" alt="">
+            <svg id="stitchLine" width="230" height="70" style="position:absolute;left:20px;top:0"><path id="stitchPath" d="M10 58 C 80 20, 140 20, 210 54" fill="none" stroke="#7738A8" stroke-width="2.5" stroke-dasharray="7 6" stroke-dashoffset="260" style="transition:stroke-dashoffset .7s cubic-bezier(.45,0,.55,1)"/></svg>
+            <div id="overlapText" class="meta" style="position:absolute;left:20px;bottom:0"></div>
+          </div>
+        </div>
+        <div class="card"><h3 data-i18n="together.invites">Invites</h3>
+          <p><b>moonshine</b> <span data-i18n="together.invited">invited you:</span> <b data-i18n="together.dinner">Dinner Saturday 19:00</b></p>
+          <button class="btn small" data-i18n="common.accept">Accept</button>
+          <button class="btn ghost small" data-i18n="common.decline">Decline</button>
+          <button class="btn ghost small" data-i18n="common.propose">Propose another time</button>
+        </div>
+        <div class="card"><h3 data-i18n="together.expenses">Shared expenses</h3>
+          <div class="row"><div class="grow">Groceries</div><span>€32.40</span><span class="meta">sunshine paid</span></div>
+          <div class="row"><div class="grow">Train tickets</div><span>€58.00</span><span class="meta">moonshine paid</span></div>
+          <p class="meta" data-i18n="together.owes">Net: moonshine owes sunshine €12.80</p>
+        </div>
+        <div class="card"><h3 data-i18n="together.weekly">Weekly planning session</h3><p class="meta" data-i18n="together.weeklyHint">Sundays 18:00 — a guided page-turn through the week, together.</p></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" data-screen="settings">
+      <h1 data-i18n="nav.settings">Settings</h1>
+      <div class="grid">
+        <div class="card"><h3 data-i18n="settings.appearance">Appearance</h3>
+          <p class="meta" data-i18n="settings.themeHint">Custom theme: pick every element colour (purple presets keep the identity).</p>
+          <div id="customPickers" class="formgrid"></div>
+        </div>
+        <div class="card"><h3 data-i18n="settings.menu">Menu order & visibility</h3><div id="menuOrderList"></div>
+          <button class="btn ghost small" id="menuResetBtn" style="margin-top:10px" data-i18n="common.reset">Reset layout</button></div>
+        <div class="card"><h3 data-i18n="settings.reminders">Reminders & quiet hours</h3>
+          <div class="formgrid">
+            <div class="field"><label data-i18n="settings.quietStart">Quiet from</label><input class="input" type="time" value="23:00"></div>
+            <div class="field"><label data-i18n="settings.quietEnd">Quiet until</label><input class="input" type="time" value="08:00"></div>
+            <div class="field"><label data-i18n="settings.daily">Daily summary email</label><input class="input" type="time" value="08:00"></div>
+          </div>
+        </div>
+        <div class="card"><h3 data-i18n="settings.backup">Backup & export</h3>
+          <p class="meta" data-i18n="settings.backupHint">Automatic weekly export to this Mac, plus manual export anytime.</p>
+          <button class="btn small" data-i18n="settings.exportNow">Export now</button></div>
+      </div>
+    </section>
+
+    <nav class="mobilenav" id="mobileNav"></nav>
+  </main>
+</div>
+
+<!-- PHONE -->
+<div class="phonewrap"><div class="phone">
+  <div class="phonebody" id="phoneBody"></div>
+  <nav class="bottomnav" id="phoneNav"></nav>
+</div></div>
+
+<!-- MINI WINDOW -->
+<div class="miniwin" id="miniWin">
+  <h4 data-i18n="mini.title">Today — mini</h4>
+  <div id="miniList"></div>
+  <button class="btn ghost small" id="miniClose" data-i18n="common.close">Close</button>
+</div>
+
+<!-- SEARCH -->
+<div class="overlay" id="searchOverlay"><div class="panel">
+  <h3 data-i18n="search.title">Search everything</h3>
+  <input class="input" id="searchInput" data-i18n-ph="search.ph" placeholder="Type to search tasks, projects, bills…">
+  <div id="searchResults" style="margin-top:12px"></div>
+  <button class="btn ghost small" id="searchClose" style="margin-top:12px" data-i18n="common.close">Close</button>
+</div></div>
+
+<!-- INBOX -->
+<div class="overlay" id="inboxOverlay"><div class="panel ribbon-drop">
+  <h3 data-i18n="inbox.title">Reminder inbox</h3>
+  <div id="inboxList"></div>
+  <button class="btn ghost small" id="inboxClose" style="margin-top:12px" data-i18n="common.close">Close</button>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
